@@ -1,0 +1,1 @@
+import{a as e,n as t,o as n,r}from"./index-BpnZC99f.js";var i=async({cursor:i,size:a}={})=>{if(n)return t.fetchProblems({cursor:i,size:a});let o={};return i&&(o.cursor=i),a&&(o.size=a),e(await r.get(`/problems`,{params:o}))},a=async i=>n?t.fetchProblem(i):e(await r.get(`/problems/${i}`));export{i as n,a as t};

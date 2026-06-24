@@ -1,0 +1,132 @@
+.language-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.36);
+  padding: 20px;
+}
+
+.language-modal {
+  width: min(720px, 100%);
+  border: 4px solid var(--primary-dark);
+}
+
+.language-modal header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-dark);
+  color: var(--muted-2);
+  padding: 12px 18px;
+}
+
+.language-modal h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+}
+
+.language-modal header button {
+  border: 0;
+  background: transparent;
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.language-modal > p {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  margin: 24px 24px 14px;
+}
+
+.language-select-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 24px 28px;
+}
+
+.language-select-grid button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  border: 4px solid var(--primary-line);
+  background: var(--surface-panel);
+  box-shadow: var(--pixel-shadow-muted);
+  color: var(--modal-lang);
+  font-family: var(--font-mono);
+  padding: 18px 12px;
+}
+
+.language-select-grid button.active {
+  border-color: var(--modal-lang);
+  background: color-mix(in oklch, var(--modal-bg) 70%, white 30%);
+  box-shadow: var(--pixel-shadow-primary);
+}
+
+.language-select-grid button > span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 4px solid var(--primary-shadow);
+  background: color-mix(in oklch, var(--modal-lang) 76%, var(--primary) 24%);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.language-select-grid strong {
+  font-size: 1rem;
+}
+
+.language-select-grid small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.language-select-grid em {
+  background: var(--modal-lang);
+  color: #fff;
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 900;
+  padding: 4px 8px;
+}
+
+@media (max-width: 1180px) {
+  .character-sheet-body,
+  .stats-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .character-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .character-sheet-body,
+  .character-tabs,
+  .character-achievements,
+  .equipment-grid,
+  .skill-grid,
+  .language-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-side {
+    grid-template-columns: 1fr;
+  }
+
+  .clear-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
